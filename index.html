@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<meta name="theme-color" content="#090511" />
+<title>143 Reasons to Love Judy</title>
+<style>
+:root{color-scheme:dark;--pink:#ff8acb;--rose:#ff4fa3;--lav:#c9a2ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090511;font-family:Georgia,'Times New Roman',serif;color:#fff}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:pan-y}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(5,2,12,.35) 70%,#090511 115%)}
+#intro,#ending{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:26px;background:linear-gradient(180deg,rgba(9,5,17,.16),rgba(9,5,17,.58));transition:opacity 1s ease;z-index:2}
+.panel{max-width:620px;width:100%;padding:26px 20px}
+.eyebrow{font:11px/1.4 system-ui,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#e8b5e1}
+h1{font-size:clamp(38px,9vw,76px);line-height:.98;font-weight:400;margin:17px 0;color:#ffe1f2;text-shadow:0 0 28px #f05ba877}
+.subtitle{font:15px/1.7 system-ui,sans-serif;color:#e9d9ed;max-width:440px;margin:0 auto 27px}
+button{border:1px solid #ffc3e7a8;background:linear-gradient(120deg,#ff6eb6,#9c62ca);color:white;border-radius:999px;padding:14px 27px;font:600 12px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 35px #e95ba866;cursor:pointer}
+button:active{transform:scale(.97)}
+#ending{opacity:0;pointer-events:none;background:rgba(8,4,15,.72);backdrop-filter:blur(5px)}
+#ending h2{font-size:clamp(34px,8vw,66px);font-weight:400;color:#ffe1f2;margin:14px 0;text-shadow:0 0 30px #ff5cac}
+#ending p{font:15px/1.8 system-ui,sans-serif;color:#f3e4f2;max-width:480px;margin:12px auto 24px}
+#hint{position:fixed;bottom:18px;left:0;right:0;text-align:center;font:10px system-ui,sans-serif;letter-spacing:.18em;color:#f4d8ef99;pointer-events:none;z-index:1}
+#skip{position:fixed;right:15px;top:15px;z-index:3;opacity:0;pointer-events:none;padding:10px 14px;font-size:10px;background:#28142caa}
+#sound{position:fixed;left:15px;top:15px;z-index:4;padding:10px 14px;font-size:10px;background:#28142caa;letter-spacing:.1em}
+.fade{opacity:0!important;pointer-events:none!important}
+#progress{position:fixed;top:18px;left:18px;z-index:3;font:10px/1.5 system-ui,sans-serif;letter-spacing:.16em;color:#f7d8efaa;opacity:0;transition:opacity .6s}#progress strong{color:#ffd2e9;font-size:13px}
+#language-note{position:fixed;left:16px;right:16px;bottom:42px;text-align:center;z-index:2;font:11px/1.5 system-ui,sans-serif;color:#f6d7edaa;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas><div class="vignette"></div>
+<section id="intro"><div class="panel"><div class="eyebrow">A little universe, made for</div><h1>Judy<span style="color:#ff8acb">.</span></h1><p class="subtitle">One feeling, shared in 143 languages.<br>A little universe, made just for you.</p><button id="begin">Open your surprise</button></div></section>
+<section id="ending"><div class="panel"><div class="eyebrow">Across every language, across every distance</div><h2>I love you, Judy.</h2><p>143 languages. One message. One very special person.<br>Judy, you make my world brighter just by being in it. Thank you for being you.</p><p style="font-family:Georgia,serif;font-style:italic;color:#ffc5e5">— From Zubair, with love</p><button id="again">Experience it again</button></div></section>
+<button id="skip">Skip to the message</button><button id="sound" aria-pressed="false">Sound: off</button><div id="progress">LANGUAGE <strong id="progress-number">01</strong> / <span id="progress-total">143</span></div><div id="language-note"></div><div id="credits" style="position:fixed;bottom:5px;left:0;right:0;text-align:center;font:9px system-ui,sans-serif;color:#f6d7ed55;pointer-events:none">Language references: community-contributed phrase lists; expressions may vary by region, speaker and context.</div><div id="hint">A ROSE · A JOURNEY THROUGH WORDS · A MESSAGE FOR JUDY</div>
+<script type="module">
+import * as THREE from 'three';
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm';
+
+// Add the remaining verified translations here before publishing the full 143-language edition.
+const translations = [
+  ["English","I love you"],
+  ["Filipino / Tagalog","Mahal kita"],
+  ["Kapampangan","Kaluguran daka"],
+  ["Hindi","मैं तुमसे प्यार करता हूँ"],
+  ["Urdu","مجھے تم سے محبت ہے"],
+  ["Spanish","Te amo"],
+  ["French","Je t’aime"],
+  ["German","Ich liebe dich"],
+  ["Italian","Ti amo"],
+  ["Portuguese","Eu te amo"],
+  ["Japanese","愛してる"],
+  ["Korean","사랑해"],
+  ["Mandarin Chinese","我爱你"],
+  ["Arabic (to a woman)","أحبكِ"],
+  ["Turkish","Seni seviyorum"],
+  ["Russian","Я тебя люблю"],
+  ["Bengali","আমি তোমাকে ভালোবাসি"],
+  ["Punjabi (male speaker)","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],
+  ["Thai","ฉันรักเธอ"],
+  ["Indonesian","Aku cinta padamu"],
+  ["Vietnamese (man to woman)","Anh yêu em"],
+  ["Swahili","Nakupenda"],
+  ["Greek","Σ’ αγαπώ"],
+  ["Dutch","Ik hou van jou"],
+  ["Persian","دوستت دارم"],
+  ["Tamil","நான் உன்னைக் காதலிக்கிறேன்"],
+  ["Afrikaans","Ek is lief vir jou"],
+  ["Albanian","Të dua"],
+  ["Armenian","Ես քեզ սիրում եմ"],
+  ["Assamese","মই তোমাক ভাল পাওঁ"],
+  ["Azerbaijani","Mən səni sevirəm"],
+  ["Basque","Maite zaitut"],
+  ["Belarusian","Кахаю цябе"],
+  ["Bosnian","Volim te"],
+  ["Bulgarian","Обичам те"],
+  ["Burmese","ငါမင်းကိုချစ်တယ်"],
+  ["Catalan","T’estimo"],
+  ["Cebuano","Gihigugma tika"],
+  ["Chamorro","Hu guaiya hao"],
+  ["Cherokee","ᎬᎨᏳᎢ"],
+  ["Chichewa","Ndimakukonda"],
+  ["Cornish","My a’th kar"],
+  ["Corsican","Ti tengu caru"],
+  ["Croatian","Volim te"],
+  ["Czech","Miluji tě"],
+  ["Danish","Jeg elsker dig"],
+  ["Dari","من دوستت دارم"],
+  ["Esperanto","Mi amas vin"],
+  ["Estonian","Ma armastan sind"],
+  ["Faroese","Eg elski teg"],
+  ["Fijian","Au domoni iko"],
+  ["Finnish","Minä rakastan sinua"],
+  ["Frisian","Ik hâld fan dy"],
+  ["Galician","Quérote"],
+  ["Georgian","მე შენ მიყვარხარ"],
+  ["Gujarati","હું તને પ્રેમ કરું છું"],
+  ["Haitian Creole","Mwen renmen ou"],
+  ["Hausa (man to woman)","Ina sonki"],
+  ["Hawaiian","Aloha wau iā ʻoe"],
+  ["Hebrew (man to woman)","אני אוהב אותך"],
+  ["Hmong","Kuv hlub koj"],
+  ["Hungarian","Szeretlek"],
+  ["Icelandic","Ég elska þig"],
+  ["Igbo","A hụrụ m gị n’anya"],
+  ["Irish","Tá grá agam duit"],
+  ["Javanese","Aku tresna karo kowe"],
+  ["Kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
+  ["Kazakh","Мен сені сүйемін"],
+  ["Khmer","ខ្ញុំស្រឡាញ់អ្នក"],
+  ["Kinyarwanda","Ndagukunda"],
+  ["Konkani","हांव तुजेर मोग करता"],
+  ["Kurdish","Ez ji te hez dikim"],
+  ["Lao","ຂ້ອຍຮັກເຈົ້າ"],
+  ["Latin","Te amo"],
+  ["Latvian","Es tevi mīlu"],
+  ["Lithuanian","Aš tave myliu"],
+  ["Luxembourgish","Ech hunn dech gär"],
+  ["Macedonian","Те сакам"],
+  ["Malagasy","Tiako ianao"],
+  ["Malay","Aku cinta padamu"],
+  ["Malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
+  ["Maltese","Inħobbok"],
+  ["Maori","E aroha ana ahau ki a koe"],
+  ["Marathi","मी तुझ्यावर प्रेम करतो"],
+  ["Mongolian","Би чамд хайртай"],
+  ["Nepali","म तिमीलाई माया गर्छु"],
+  ["Norwegian","Jeg elsker deg"],
+  ["Odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],
+  ["Pashto","زه له تا سره مینه لرم"],
+  ["Polish","Kocham cię"],
+  ["Romanian","Te iubesc"],
+  ["Samoan","Ou te alofa ia te oe"],
+  ["Sanskrit","त्वयि स्निह्यामि"],
+  ["Scottish Gaelic","Tha gaol agam ort"],
+  ["Serbian","Волим те"],
+  ["Sesotho","Ke a u rata"],
+  ["Shona","Ndinokuda"],
+  ["Sindhi","مان توسان پيار ڪريان ٿو"],
+  ["Sinhala","මම ඔයාට ආදරෙයි"],
+  ["Slovak","Ľúbim ťa"],
+  ["Slovenian","Ljubim te"],
+  ["Somali","Waan ku jeclahay"],
+  ["Spanish (Latin American)","Te quiero"],
+  ["Sundanese","Abdi bogoh ka anjeun"],
+  ["Swedish","Jag älskar dig"],
+  ["Swiss German","Ich lieb di"],
+  ["Tahitian","Ua here vau ia oe"],
+  ["Tajik","Ман туро дӯст медорам"],
+  ["Telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],
+  ["Tetum","Hau hadomi o"],
+  ["Tibetan (romanised)","Nga khyod la ga"],
+  ["Tongan","ʻOfa atu"],
+  ["Ukrainian","Я тебе кохаю"],
+  ["Uzbek","Men seni sevaman"],
+  ["Welsh","Rwy’n dy garu di"],
+  ["Xhosa","Ndiyakuthanda"],
+  ["Yiddish","איך האָב דיך ליב"],
+  ["Yoruba","Mo nífẹ̀ẹ́ rẹ"],
+  ["Zulu","Ngiyakuthanda"],
+  ["Amharic","እወድሻለሁ"],
+  ["Bambara","N b’i fɛ"],
+  ["Bemba","Nalikutemwa"],
+  ["Breton","Me az kar"],
+  ["Cantonese","我愛你"],
+  ["Chechen (to a woman)","Сун хьо ез"],
+  ["Dzongkha","Nga cheu lu ga"],
+  ["Ewe","Me lɔ̃ wo"],
+  ["Greenlandic","Asavakkit"],
+  ["Guarani","Rohayhu"],
+  ["Hakka","Ngai oi ngi"],
+  ["Kikuyu","Nĩngwendete"],
+  ["Kyrgyz","Мен сени сүйөм"],
+  ["Lingala","Na lingi yo"],
+  ["Manx","Ta graih aym ort"],
+  ["Marshalle​se","Yokwe yok"],
+  ["Mizo","Ka hmangaih che"],
+  ["Oromo","Ani sin jaaladha"],
+  ["Quechua","Munakuyki"],
+  ["Sardinian","Deo t’amo"],
+  ["Serer","Mi nowinda"],
+  ["Tatar","Мин сине яратам"],
+  ["Turkmen","Men seni söýýärin"],
+  ["Wolof","Dama la bëgg"]
+];
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#090511');scene.fog=new THREE.FogExp2('#090511',.035);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);camera.position.set(0,1.5,13);
+scene.add(new THREE.AmbientLight(0x9d6d9e,1.3));
+const key=new THREE.PointLight(0xff83c8,90,35);key.position.set(1,5,5);scene.add(key);
+const fill=new THREE.PointLight(0x8870ff,65,30);fill.position.set(-5,0,-7);scene.add(fill);
+const world=new THREE.Group();scene.add(world);
+// Star field
+const starN=1500, starPos=new Float32Array(starN*3);for(let i=0;i<starN;i++){starPos[i*3]=(Math.random()-.5)*65;starPos[i*3+1]=(Math.random()-.5)*42;starPos[i*3+2]=-Math.random()*75+10;}
+const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffd5f1,size:.055,transparent:true,opacity:.8}));world.add(stars);
+// Rose made from layered parametric petals, with a soft particle halo.
+const rose=new THREE.Group();rose.position.set(0,1.1,-2);rose.scale.setScalar(.001);world.add(rose);
+const petals=[];
+const petalMat=new THREE.MeshStandardMaterial({color:0xd92b83,roughness:.42,metalness:.08,side:THREE.DoubleSide,emissive:0x5b092d,emissiveIntensity:.45});
+const petalLight=new THREE.MeshStandardMaterial({color:0xff8bc5,roughness:.38,side:THREE.DoubleSide,emissive:0x8f174d,emissiveIntensity:.35});
+function makePetal(angle,layer){const g=new THREE.BufferGeometry(),verts=[],inds=[];const radial=layer*.19, spread=.95+layer*.12;const rows=18,cols=16;
+ for(let i=0;i<=rows;i++){let u=i/rows;for(let j=0;j<=cols;j++){let v=(j/cols-.5)*2;let r=.13+u*(.55+layer*.12);let x=Math.cos(angle+v*spread*.62)*r+Math.cos(angle)*radial;let z=Math.sin(angle+v*spread*.62)*r+Math.sin(angle)*radial;let y=.15+u*(.2+layer*.045)+Math.sin(u*Math.PI)*(.42+layer*.04)*(1-v*v*.55);verts.push(x,y,z);}}
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){let a=i*(cols+1)+j,b=a+cols+1;inds.push(a,b,a+1,b,b+1,a+1);}g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(inds);g.computeVertexNormals();let m=new THREE.Mesh(g,layer%2?petalLight:petalMat);m.rotation.y=0;return m;}
+for(let l=0;l<5;l++){let count=l===0?5:7+l;for(let i=0;i<count;i++){const petal=makePetal(i/count*Math.PI*2+l*.27,l);petal.scale.set(.08,.08,.08);petal.rotation.z=(i/count)*.12;rose.add(petal);petals.push({mesh:petal,layer:l,index:i,count});}}
+const center=new THREE.Mesh(new THREE.SphereGeometry(.27,24,16),new THREE.MeshStandardMaterial({color:0xffb0d8,emissive:0xe63b91,emissiveIntensity:1.2}));center.position.y=.18;rose.add(center);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.055,.085,3.7,12),new THREE.MeshStandardMaterial({color:0x397b62,roughness:.8}));stem.position.set(0,-2,0);rose.add(stem);
+function leaf(side,y,rot){const geo=new THREE.SphereGeometry(1,18,12);const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x398b6b,roughness:.7,emissive:0x0b281c}));mesh.scale.set(.75,.13,.32);mesh.position.set(side*.52,y,.02);mesh.rotation.z=rot;rose.add(mesh)}leaf(-1,-1.2,-.5);leaf(1,-2,.55);
+// Glowing particles orbit the flower.
+const pn=2100, pp=new Float32Array(pn*3), pc=new Float32Array(pn*3);for(let i=0;i<pn;i++){let a=Math.random()*Math.PI*2,r=.5+Math.random()*2.8;pp[i*3]=Math.cos(a)*r;pp[i*3+1]=(Math.random()-.5)*2.5;pp[i*3+2]=Math.sin(a)*r;let c=new THREE.Color().setHSL(.88+Math.random()*.08,.75,.58+Math.random()*.25);pc[i*3]=c.r;pc[i*3+1]=c.g;pc[i*3+2]=c.b;}
+const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(pp,3));pgeo.setAttribute('color',new THREE.BufferAttribute(pc,3));const dust=new THREE.Points(pgeo,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));dust.position.copy(rose.position);world.add(dust);
+// 3D language tunnel: canvas textures on planes, repeated to create depth.
+const tunnel=new THREE.Group();world.add(tunnel);
+function labelTexture(title,phrase){const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.textAlign='center';x.shadowColor='#ff70c2';x.shadowBlur=24;x.fillStyle='#ffd8ed';x.font='bold 48px Georgia';x.fillText(title,512,92);x.shadowBlur=30;x.fillStyle='#ff86c7';x.font='56px Georgia';x.fillText(phrase,512,174);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const cards=[];for(let i=0;i<translations.length*3;i++){const [lang,phrase]=translations[i%translations.length];const tex=labelTexture(lang,phrase);const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:.95});const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5.5,1.38),mat);const a=i*2.399;const radius=3.0+(i%3)*.35;mesh.position.set(Math.cos(a)*radius,Math.sin(a)*radius*.62,-12-i*1.12);mesh.lookAt(0,0,mesh.position.z-5);tunnel.add(mesh);cards.push(mesh);}
+document.querySelector('#progress-total').textContent=String(translations.length).padStart(2,'0');
+
+tunnel.visible=false;
+// Original, synthesised ambient soundscape (no copyrighted recording).
+let audioContext=null, masterGain=null, soundEnabled=false, padNodes=[];
+function startSound(){
+ if(!audioContext){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=new AC();masterGain=audioContext.createGain();masterGain.gain.value=0;masterGain.connect(audioContext.destination);
+  const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;filter.connect(masterGain);
+  // A gentle original D-major/D-add9-style pad, played as soft sine tones.
+  const notes=[146.83,220.00,293.66,369.99,440.00];
+  notes.forEach((hz,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=hz;gain.gain.value=[.12,.075,.055,.035,.025][i];osc.connect(gain);gain.connect(filter);osc.start();padNodes.push(osc);});
+ }
+ audioContext.resume();soundEnabled=true;masterGain.gain.cancelScheduledValues(audioContext.currentTime);masterGain.gain.setTargetAtTime(.22,audioContext.currentTime,.9);document.querySelector('#sound').textContent='Sound: on';document.querySelector('#sound').setAttribute('aria-pressed','true');
+}
+function stopSound(){if(!audioContext||!masterGain)return;soundEnabled=false;masterGain.gain.cancelScheduledValues(audioContext.currentTime);masterGain.gain.setTargetAtTime(0,audioContext.currentTime,.35);document.querySelector('#sound').textContent='Sound: off';document.querySelector('#sound').setAttribute('aria-pressed','false');}
+document.querySelector('#sound').addEventListener('click',()=>soundEnabled?stopSound():startSound());
+let mode='idle',startTime=0,raf;const intro=document.querySelector('#intro'),ending=document.querySelector('#ending'),skip=document.querySelector('#skip'),hint=document.querySelector('#hint');
+function begin(){if(mode==='rose'||mode==='tunnel')return;if(soundEnabled)startSound();mode='rose';intro.classList.add('fade');skip.style.opacity=1;skip.style.pointerEvents='auto';hint.textContent='A ROSE, BLOOMING JUST FOR YOU';gsap.to(rose.scale,{x:1,y:1,z:1,duration:3.8,ease:'power2.out'});petals.forEach(({mesh,layer,index,count})=>{const delay=.35+layer*.48+index*.035;gsap.to(mesh.scale,{x:1,y:1,z:1,duration:1.5+layer*.18,delay,ease:'back.out(1.35)'});gsap.to(mesh.rotation,{z:(index/count-.5)*.16,duration:1.8,delay,ease:'power2.out'});});gsap.to(center.scale,{x:1.12,y:1.12,z:1.12,duration:1.2,delay:2.2,yoyo:true,repeat:1,ease:'sine.inOut'});gsap.to(camera.position,{x:0,y:1.3,z:8,duration:4,ease:'power2.inOut'});gsap.delayedCall(7,enterTunnel);}
+function enterTunnel(){if(mode!=='rose')return;mode='tunnel';tunnel.visible=true;rose.visible=false;dust.visible=false;document.querySelector('#progress').style.opacity=1;hint.textContent='WORDS FROM AROUND THE WORLD · ONE FEELING';const number=document.querySelector('#progress-number');const note=document.querySelector('#language-note');const update=()=>{const travelled=Math.max(0,Math.min(1,(8-camera.position.z)/40));const idx=Math.min(translations.length-1,Math.floor(travelled*translations.length));number.textContent=String(idx+1).padStart(2,'0');note.textContent=translations[idx][0]+' · '+translations[idx][1];};gsap.to(camera.position,{x:0,y:0,z:8,duration:1.2,onComplete:()=>{gsap.to(camera.position,{z:-32,duration:15,ease:'power1.inOut',onUpdate:update,onComplete:showEnding});}});}
+function showEnding(){mode='end';document.querySelector('#progress').style.opacity=0;document.querySelector('#language-note').textContent='';ending.style.opacity=1;ending.style.pointerEvents='auto';skip.style.opacity=0;skip.style.pointerEvents='none';hint.textContent='';}
+function toEnd(){if(mode==='idle')begin();gsap.killTweensOf(camera.position);mode='end';document.querySelector('#progress').style.opacity=0;document.querySelector('#language-note').textContent='';rose.visible=false;tunnel.visible=false;ending.style.opacity=1;ending.style.pointerEvents='auto';skip.style.opacity=0;skip.style.pointerEvents='none';}
+document.querySelector('#begin').addEventListener('click',()=>{if(soundEnabled)startSound();begin();});skip.addEventListener('click',toEnd);document.querySelector('#again').addEventListener('click',()=>{gsap.killTweensOf(camera.position);ending.style.opacity=0;ending.style.pointerEvents='none';document.querySelector('#progress').style.opacity=0;document.querySelector('#language-note').textContent='';intro.classList.remove('fade');rose.visible=true;dust.visible=true;tunnel.visible=false;camera.position.set(0,1.5,13);rose.scale.setScalar(.001);petals.forEach(({mesh})=>mesh.scale.setScalar(.08));mode='idle';skip.style.opacity=0;skip.style.pointerEvents='none';hint.textContent='A ROSE · A JOURNEY THROUGH WORDS · A MESSAGE FOR JUDY';});
+const clock=new THREE.Clock();function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();rose.rotation.y=Math.sin(t*.22)*.12;rose.rotation.x=Math.sin(t*.31)*.025;dust.rotation.y=t*.09;stars.rotation.y=t*.0015;if(mode==='rose')rose.rotation.z=Math.sin(t*.6)*.025;if(mode==='tunnel')tunnel.rotation.z=Math.sin(t*.12)*.025;renderer.render(scene,camera);}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));});
+</script>
+</body></html>
